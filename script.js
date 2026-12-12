@@ -38,7 +38,7 @@ function setTheme(dark) {
     dark ? "Switch to light theme" : "Switch to dark theme",
   );
   themeButton.setAttribute("aria-pressed", String(dark));
-  themeColor.content = dark ? "#08090b" : "#fafafa";
+  themeColor.content = dark ? "#15132a" : "#fff9ea";
 }
 setTheme(root.dataset.theme === "dark");
 themeButton.addEventListener("click", () => {
@@ -211,11 +211,63 @@ window.addEventListener("DOMContentLoaded", () => {
 
   const payer = document.getElementById("payer");
   const rules = document.getElementById("rules");
-  function showRules() {
-    rules.textContent = payer.value === "C"
-      ? "Payer C uses its own rules."
-      : `Payer ${payer.value} uses Group 1’s shared rules.`;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function celebrate(anchor) {
+    if (reduce.matches || !anchor.animate) return;
+    const colors = ["#ff8056", "#ff9fd2", "#5657ff", "#ffe24a", "#65d9a8"];
+    const rect = anchor.getBoundingClientRect();
+    for (let i = 0; i < 22; i++) {
+      const piece = document.createElement("i");
+      piece.className = "confetti";
+      piece.style.background = colors[i % colors.length];
+      piece.style.left = rect.left + rect.width / 2 + "px";
+      piece.style.top = rect.top + rect.height / 2 + "px";
+      document.body.append(piece);
+      const x = Math.random() * 360 - 180;
+      const y = 60 + Math.random() * 120;
+      const flight = piece.animate([
+        { transform: "translate(0,0)" },
+        { transform: `translate(${x * .7}px,-${y}px) rotate(200deg)`, offset: .45 },
+        { transform: `translate(${x}px,70px) rotate(500deg)`, opacity: 0 }
+      ], {duration: 750 + Math.random() * 300, easing:"ease-out"});
+      flight.onfinish = flight.oncancel = () => piece.remove();
+    }
   }
-  payer.addEventListener("change", showRules);
-  showRules();
+  const sticker = document.querySelector(".smiley");
+  sticker.addEventListener("click", () => {
+    sticker.classList.toggle("cool");
+    celebrate(sticker);
+  });
+
+  const guesses = document.querySelectorAll("[data-route]");
+  function resetGame() {
+    rules.textContent = "Which rules apply to payer " + payer.value + "?";
+    guesses.forEach(button => button.removeAttribute("data-result"));
+  }
+  payer.addEventListener("change", resetGame);
+  resetGame();
+  guesses.forEach(button => button.addEventListener("click", () => {
+    resetGame();
+    const solo = payer.value === "C";
+    const correct = button.dataset.route === (solo ? "own" : "shared");
+    button.dataset.result = correct ? "right" : "wrong";
+    rules.textContent = (correct ? "You got it! " : "Try again. ") +
+      (solo ? "Payer C is independent." : "Payer " + payer.value + " belongs to Group 1.");
+    if (correct) celebrate(button);
+  }));
+
+  const films = Array.from(document.querySelectorAll(".film-shelf figure"));
+  const pick = document.querySelector(".pick");
+  const choice = document.querySelector(".choice");
+  let previous;
+  pick.addEventListener("click", () => {
+    const pool = films.filter(film => film !== previous);
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    previous?.classList.remove("selected");
+    previous = next;
+    next.classList.add("selected");
+    const caption = next.querySelector("figcaption");
+    choice.textContent = caption.firstChild.textContent.trim() + " (" + caption.querySelector("span").textContent + ")";
+    celebrate(pick);
+  });
 });

@@ -1,27 +1,27 @@
 :root {
-  --bg: #fafafa;
+  --bg: #fff9ea;
   --surface: #ffffff;
-  --alt: #f2f2f5;
-  --text: #17171b;
+  --alt: #f5efdF;
+  --text: #191728;
   --muted: #54555e;
   --line: #dedee5;
-  --accent: #505aba;
+  --accent: #3636d4;
   --accent-hover: #414aab;
   --accent-soft: #e9efff;
-  --dark: #17171b;
+  --dark: #191728;
   --white: #ffffff;
   --radius: 8px;
   --header: 78px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #08090b;
-  --surface: #101113;
-  --alt: #141516;
+  --bg: #15132a;
+  --surface: #211e39;
+  --alt: #2a2545;
   --text: #f7f8f8;
   --muted: #afb2bf;
-  --line: #2a2b31;
-  --accent: #a3acff;
+  --line: #484363;
+  --accent: #bebaff;
   --accent-hover: #c4caff;
   --accent-soft: #20223a;
   --dark: #0c0d10;
@@ -296,7 +296,7 @@ h3 {
   color: var(--white);
 }
 :root[data-theme="dark"] .button-primary {
-  color: #17171b;
+  color: #191728;
 }
 .button-primary:hover {
   background: var(--accent-hover);
@@ -339,7 +339,7 @@ h3 {
 }
 .hero-visual {
   position: relative;
-  background: #17171b;
+  background: #191728;
   color: #f7f8f8;
   padding: 25px;
   border-radius: 10px;
@@ -355,7 +355,7 @@ h3 {
   margin-bottom: 18px;
 }
 .profile-topline > span:last-child {
-  color: #a3acff;
+  color: #bebaff;
   white-space: nowrap;
 }
 .portrait-frame {
@@ -391,19 +391,19 @@ h3 {
 }
 .profile-cross {
   font-size: 26px;
-  color: #a3acff;
+  color: #bebaff;
 }
 .profile-credential {
   display: flex;
   align-items: center;
   gap: 13px;
-  border-top: 1px solid #2a2b31;
+  border-top: 1px solid #484363;
   padding-top: 17px;
   font-size: 11px;
 }
 .profile-credential > span:last-child {
   margin-left: auto;
-  color: #a3acff;
+  color: #bebaff;
 }
 .profile-credential small {
   display: block;
@@ -414,9 +414,9 @@ h3 {
 .credential-mark {
   font-weight: 700;
   font-size: 14px;
-  color: #a3acff;
+  color: #bebaff;
   letter-spacing: -0.6px;
-  border-bottom: 2px solid #a3acff;
+  border-bottom: 2px solid #bebaff;
   line-height: 1.6;
 }
 .credentials-strip {
@@ -572,7 +572,7 @@ h3 {
 .service-map span {
   display: grid;
   place-items: center;
-  background: #fafafa;
+  background: #fff9ea;
   border: 1px solid #a6b9e5;
   border-radius: 4px;
   height: 57px;
@@ -612,7 +612,7 @@ h3 {
   width: 78%;
   height: 208px;
   margin: 18px auto 0;
-  background: #fafafa;
+  background: #fff9ea;
   border: 1px solid #9badce;
   border-radius: 6px;
   transform: none;
@@ -643,20 +643,20 @@ h3 {
 .mini-browser-content > span {
   font-size: 12px;
   font-weight: 700;
-  color: #505aba;
+  color: #3636d4;
 }
 .mini-browser-content strong {
   display: block;
   font-size: 33px;
   line-height: 1;
   margin-top: 12px;
-  color: #17171b;
+  color: #191728;
   font-weight: 600;
   letter-spacing: -1px;
 }
 .mini-browser-content em {
   font-family: ui-monospace, SFMono-Regular, monospace;
-  color: #505aba;
+  color: #3636d4;
   font-weight: 400;
 }
 .mini-lines {
@@ -1283,7 +1283,7 @@ h3 {
     background: var(--bg);
     border-bottom: 1px solid var(--line);
     padding: 24px 20px;
-    box-shadow: 0 15px 20px #08090b0b;
+    box-shadow: 0 15px 20px #15132a0b;
   }
   .navigation.is-open {
     display: flex;
@@ -1767,7 +1767,7 @@ h3 {
   font-size: 42px;
   line-height: 1;
   letter-spacing: -2px;
-  color: #a3acff;
+  color: #bebaff;
 }
 .cinema-library strong {
   display: block;
@@ -1803,7 +1803,7 @@ h3 {
   top: 1px;
   font-family: ui-monospace, monospace;
   font-size: 10px;
-  color: #a3acff;
+  color: #bebaff;
 }
 .film-shelf figcaption span {
   font-size: 10px;
@@ -1817,7 +1817,7 @@ h3 {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .film-shelf figure:hover .film-poster {
     transform: translateY(-4px);
-    border-color: #a3acff;
+    border-color: #bebaff;
     box-shadow: 0 12px 22px #0003;
   }
   .text-link > span,
@@ -2214,7 +2214,7 @@ h3 {
 
 /* Portrait and local time */
 .hero {grid-template-columns:1.15fr 1fr; gap:5%; padding-block:clamp(48px,5vw,84px)}
-/* Linear-inspired type, surfaces and borders. See DESIGN.md. */
+/* Shared type, surfaces and borders. See DESIGN.md. */
 .header-inner {width:min(1180px,calc(100% - 64px))}
 .brand-mark,.footer-inner>.brand-mark {background:transparent;color:var(--text);width:auto;letter-spacing:-.06em;font-size:23px}
 .brand-mark::after {content:"";width:100%;height:2px;background:var(--accent)}
@@ -2279,3 +2279,90 @@ h3 {
   .example {padding:14px}
 }
 svg[width="1em"] {vertical-align:-.14em}
+
+/* Scrapbook cover */
+:root {--ink:#191728;--pink:#ffacd7;--gold:#ffe143;--blue:#393ada}
+.site-header {border-bottom:2px solid var(--text)}
+.brand-mark,.footer-inner>.brand-mark {display:inline-block;background:var(--gold);color:var(--ink);padding:6px 10px;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px var(--ink);height:auto;transform:rotate(-5deg);font-weight:900}
+.brand-mark:after,.portrait-frame:after,.hero:before {display:none}
+.brand-name {color:var(--text);font-weight:700}
+.theme-toggle {border:1.5px solid var(--text);border-radius:50%}
+.hero {padding-block:clamp(68px,6.3vw,108px)}
+.hero .eyebrow {width:fit-content;background:#bcf2d8;border:1.6px solid var(--ink);padding:5px 14px;border-radius:50px;color:var(--ink);font-weight:bold;font-size:14px;transform:rotate(-2deg)}
+.hero .status-dot {background:#108652;box-shadow:none}
+.hero h1 {font:900 clamp(74px,8.6vw,126px)/.94 Arial,sans-serif;letter-spacing:-.058em;margin:28px 0 46px}
+.hero h1 span {position:relative;display:inline-block;color:var(--accent);transform:rotate(-3deg)}
+.hero h1 svg {position:absolute;width:103%;top:91%;left:0;color:#ff704a}
+.hero-description {max-width:26em;text-wrap:pretty;color:var(--text)}
+.hero-description strong {background:linear-gradient(transparent 65%,#ffd33788 65%);font-weight:bold}
+.hero-actions {gap:18px}
+.hero-actions .text-link,.button-primary,:root[data-theme="dark"] .button-primary,.pick,.guess button {
+  border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px var(--ink);background:var(--blue);color:white;cursor:pointer;font-weight:700;transition:transform .16s,box-shadow .16s
+}
+.hero-actions .text-link,.guess button {background:white;color:var(--ink)}
+.button-primary:hover,:root[data-theme="dark"] .button-primary:hover,.hero-actions .text-link:hover,.pick:hover,.guess button:hover {transform:translate(-2px,-2px);box-shadow:6px 6px var(--ink);border-color:var(--ink)}
+.hero-socials {font-weight:600}
+.hero-visual,:root[data-theme="dark"] .hero-visual {
+  width:79%;max-width:380px;aspect-ratio:.86;transform:rotate(6deg);background:#fffefa;
+  border:2.5px solid var(--ink);box-shadow:8px 9px var(--ink);border-radius:5px
+}
+.portrait-frame {inset:3% 3% 13%;border-radius:2px;border:1.5px solid var(--ink)}
+.portrait-frame img {filter:none;object-position:50% 36%}
+.local {color:var(--ink);bottom:3.2%;left:5%;right:5%;font-weight:bold;font-size:clamp(11px,1vw,14px)}
+.tape {position:absolute;left:28%;top:-5%;width:42%;height:11%;transform:rotate(-13deg);background:repeating-linear-gradient(90deg,#ffadd9dd 0 8px,#ffc7dfdd 8px 10px);z-index:2;clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%)}
+.scribbles {position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none;color:var(--accent)}
+.smiley {position:absolute;left:-15%;bottom:9%;width:30%;padding:0;aspect-ratio:1;border-radius:100%;border:3px solid currentColor;background:var(--gold);color:var(--ink);box-shadow:3px 4px var(--ink);z-index:2;transform:rotate(-24deg);transition:transform .25s;cursor:pointer}
+.smiley svg {width:100%;display:block}
+.smiley.cool {transform:rotate(16deg);background:#a0edc6}
+.smiley:hover {transform:rotate(-7deg) scale(1.1)}
+.smiley .shades,.cool .eyes {display:none}
+.cool .shades {display:block}
+.confetti {position:fixed;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:300}
+.credentials-strip {border-block:2px solid var(--ink);background:var(--gold);color:var(--ink)}
+.credentials-inner {font-size:15px;font-weight:750}
+.credentials-inner a,.credentials-inner .strip-label {color:var(--ink);font-weight:bold}
+.credentials-inner>span:not(.strip-label):before {content:"✦";margin-right:12px}
+.featured-project,.project-card,.contact-form {border:2px solid var(--text);border-radius:18px;box-shadow:5px 5px var(--text)}
+.guess {display:flex;flex-wrap:wrap;gap:12px;padding-block:8px}
+.guess button,.pick {padding:12px 16px;font:700 15px/1.25 Arial,sans-serif}
+.guess [data-result=right] {background:#a0edc6}
+.guess [data-result=wrong] {background:var(--pink)}
+.pick {background:var(--gold);color:var(--ink);margin-top:26px;box-shadow:4px 4px var(--pink)}
+.pick span {font-size:21px;vertical-align:middle;margin-left:7px}
+.choice {display:block;color:var(--gold);margin-top:16px;min-height:3.5em;font-weight:bold}
+.film-shelf .selected .film-poster {transform:rotate(-4deg);outline:4px solid var(--gold);box-shadow:6px 6px var(--pink)}
+@media(max-width:1020px){
+  .navigation {gap:18px}
+  .header-inner {gap:16px}
+  .hero-visual,:root[data-theme="dark"] .hero-visual {width:76%}
+  .local {font-size:10px}
+  .hero-actions {flex-wrap:wrap}
+  .credentials-inner {font-size:13px;gap:14px}
+}
+@media(min-width:651px) and (max-width:850px){
+  .brand-name {display:none}
+  .hero h1 {font-size:9vw}
+  .hero-visual,:root[data-theme="dark"] .hero-visual {width:83%}
+  .local {font-size:9px}
+  .scribbles {width:90%}
+}
+@media(max-width:650px){
+  .header-inner {width:calc(100% - 36px);gap:10px}
+  .brand-mark {font-size:17px;padding:5px 7px}
+  .hero {padding-block:40px 62px;gap:56px}
+  .hero h1 {font-size:clamp(62px,18.5vw,94px);margin:24px 0 34px}
+  .hero .eyebrow {font-size:13px}
+  .hero-actions {gap:12px;flex-direction:row}
+  .hero-visual,:root[data-theme="dark"] .hero-visual {width:73%;max-width:335px;margin:auto}
+  .local {font-size:clamp(9px,2.55vw,12px)}
+  .credentials-inner>span:not(.strip-label):before {display:none}
+  .navigation.is-open {gap:0}
+}
+@media(prefers-reduced-motion:reduce){.smiley,.pick,.guess button {transition:none}}
+@media(max-width:360px) {
+  .hero-actions .button,.hero-actions .text-link {width:100%;justify-content:center}
+}
+@media(min-width:851px) and (max-width:945px) {
+  .header-inner {width:calc(100% - 40px)}
+  .brand-name {display:none}
+}

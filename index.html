@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,15 +29,15 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://rohithbdp.github.io/bdp/" />
-    <meta name="theme-color" content="#f8faff" />
+    <meta name="theme-color" content="#fff9ea" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="app-icon.png" />
     <link rel="manifest" href="manifest.json" />
     <link rel="preload" href="assets/rohith-portrait.jpg" as="image" />
     <script>
       try {
-        if (localStorage.getItem("theme") === "light")
-          document.documentElement.dataset.theme = "light";
+        if (localStorage.getItem("theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
       } catch (e) {}
     </script>
     <link rel="stylesheet" href="style.css" />
@@ -56,7 +56,7 @@
         >
         <nav class="navigation" id="navigation" aria-label="Main navigation">
           <a href="#work">Work</a><a href="#experience">Experience</a
-          ><a href="#about">About</a
+          ><a href="#about">About</a><a href="#beyond-code">Movies</a
           ><a href="#contact" class="nav-contact"
             >Contact <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a
           >
@@ -109,13 +109,13 @@
       <section class="hero container" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
           <div class="eyebrow"><span class="status-dot"></span> Backend engineer at Optum</div>
-          <h1 id="hero-title">Rohith<br />Bolamala<span>.</span></h1>
+          <h1 id="hero-title">Hey, I’m<br /><span>Rohith!<svg aria-hidden="true" viewBox="0 0 380 36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M5 28Q136 -1 366 11Q201 9 94 31"/></svg></span></h1>
           <p class="hero-description">
-            I build healthcare systems with <strong>Go, Python and AWS</strong>. I help move claims processing to the cloud and verify that the new services match the legacy system.
+            I build healthcare software with <strong>Go, Python and AWS</strong>. After hours, you’ll find me rewatching a favorite Telugu film.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work"
-              >Explore my work <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a
+              >See my work <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a
             >
             <a
               class="text-link"
@@ -143,6 +143,21 @@
           </div>
         </div>
         <div class="hero-visual">
+          <svg class="scribbles" viewBox="0 0 400 450" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+              <path d="M-21 96l-42 -17M-12 69l-21 -36M-29 122l-30 9"/>
+              <path d="M365 385q100 23 90 -29c-5 -27 -49 27 7 34q28 3 40 -23m-19 5 21 -9 5 21" stroke="#fc613a"/>
+            </g>
+            <path d="M412 108q0 45 41 48-40 5-41 49-2-44-41-49 40-4 41-48Z" fill="#ff9fd2" stroke="#191920" stroke-width="3"/>
+          </svg>
+          <div class="tape" aria-hidden="true"></div>
+          <button type="button" class="smiley" aria-label="Change the smiley sticker" title="Tap me!">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g fill="currentColor" class="eyes"><ellipse cx="35" cy="36" rx="5" ry="12"/><ellipse cx="65" cy="36" rx="5" ry="12"/></g>
+              <path class="shades" d="M9 26H91L85 45Q68 60 56 44L51 34H48L44 44Q30 60 15 45Z" fill="currentColor"/>
+              <path d="M21 57C29 86 70 86 79 57M17 58l8-3m51 0 8 3" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+          </button>
           <div class="portrait-frame">
             <img
               src="assets/rohith-portrait.jpg"
@@ -245,8 +260,8 @@
           </div>
           <div class="example">
             <div>
-              <h4>Try a sample payer lookup</h4>
-              <p>Illustrative data only. Choose a payer to see which rules apply.</p>
+              <h4>Can you route this claim?</h4>
+              <p>Choose a fictional payer, then guess which rules the claim should use.</p>
             </div>
             <div class="lookup">
               <label for="payer">Sample payer</label>
@@ -255,6 +270,7 @@
                 <option value="B">Payer B · Group 1</option>
                 <option value="C">Payer C · Independent</option>
               </select>
+              <div class="guess"><button type="button" data-route="shared">Group rules</button><button type="button" data-route="own">Own rules</button></div>
               <output for="payer" id="rules">Payer A uses Group 1’s shared rules.</output>
             </div>
           </div>
@@ -544,14 +560,8 @@
               Cinema is how I switch off. These are the films I come back to for
               the humor, the characters, and the feeling they leave behind.
             </p>
-            <div class="cinema-library">
-              <span class="library-count">09</span
-              ><span
-                >PERSONAL COLLECTION<br /><strong
-                  >Always worth a rewatch.</strong
-                ></span
-              >
-            </div>
+            <button type="button" class="pick">Pick a movie for me <span aria-hidden="true">↻</span></button>
+            <output class="choice" aria-live="polite"></output>
           </div>
           <div class="film-shelf">
             <figure>
