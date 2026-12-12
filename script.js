@@ -29,7 +29,7 @@ window.addEventListener("pageshow", () => {
 const root = document.documentElement;
 const themeButton = document.querySelector(".theme-toggle");
 const themeColor = document.querySelector('meta[name="theme-color"]');
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
 
 function setTheme(dark) {
   root.dataset.theme = dark ? "dark" : "light";
@@ -38,7 +38,7 @@ function setTheme(dark) {
     dark ? "Switch to light theme" : "Switch to dark theme",
   );
   themeButton.setAttribute("aria-pressed", String(dark));
-  themeColor.content = dark ? "#0a1224" : "#f8faff";
+  themeColor.content = dark ? "#08090b" : "#fafafa";
 }
 setTheme(root.dataset.theme === "dark");
 themeButton.addEventListener("click", () => {
@@ -50,15 +50,6 @@ themeButton.addEventListener("click", () => {
     /* Theme still works without storage. */
   }
 });
-systemTheme.addEventListener("change", (event) => {
-  try {
-    if (localStorage.getItem("theme")) return;
-  } catch (error) {
-    /* Follow system preference. */
-  }
-  setTheme(event.matches);
-});
-
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
 function setMenu(open, restoreFocus = false) {

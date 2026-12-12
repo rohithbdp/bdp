@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,12 +36,8 @@
     <link rel="preload" href="assets/rohith-portrait.jpg" as="image" />
     <script>
       try {
-        const t = localStorage.getItem("theme");
-        if (
-          t === "dark" ||
-          (!t && matchMedia("(prefers-color-scheme: dark)").matches)
-        )
-          document.documentElement.dataset.theme = "dark";
+        if (localStorage.getItem("theme") === "light")
+          document.documentElement.dataset.theme = "light";
       } catch (e) {}
     </script>
     <link rel="stylesheet" href="style.css" />
@@ -112,15 +108,14 @@
     <main id="main">
       <section class="hero container" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="status-dot"></span> BACKEND ENGINEER AT OPTUM</div>
-          <h1 id="hero-title">Rohith<br /><span>Bolamala.</span></h1>
+          <div class="eyebrow"><span class="status-dot"></span> Backend engineer at Optum</div>
+          <h1 id="hero-title">Rohith<br />Bolamala<span>.</span></h1>
           <p class="hero-description">
-            I build healthcare systems with <strong>Go, Python and AWS</strong>.
-            At Optum, I’m moving claims processing to the cloud and checking that each claim gets the same result as before.
+            I build healthcare systems with <strong>Go, Python and AWS</strong>. I help move claims processing to the cloud and verify that the new services match the legacy system.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work"
-              >View my work <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a
+              >Explore my work <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a
             >
             <a
               class="text-link"
@@ -148,11 +143,6 @@
           </div>
         </div>
         <div class="hero-visual">
-          <svg class="orbit" viewBox="0 0 500 500" fill="none" aria-hidden="true">
-            <ellipse cx="250" cy="250" rx="263" ry="139" transform="rotate(-37 250 250)" stroke="currentColor"/>
-            <path d="M76 40q0 38 38 38-38 0-38 38 0-38-38-38 38 0 38-38M430 350q0 30 30 30-30 0-30 30 0-30-30-30 30 0 30-30" fill="currentColor"/>
-            <circle cx="408" cy="69" r="7" fill="currentColor"/>
-          </svg>
           <div class="portrait-frame">
             <img
               src="assets/rohith-portrait.jpg"
@@ -211,34 +201,24 @@
               >My contribution <span aria-hidden="true">↓</span></a
             >
           </div>
-          <div
-            class="workflow-art"
-            role="img"
-            aria-label="Conceptual overview: professional and institutional claims pass through validation, transformation, and routing, producing routing output and acknowledgments."
-          >
-            <div class="diagram-header">
-              <span class="diagram-dot"></span> CLAIMS PROCESSING OVERVIEW
-              <span>01—04</span>
-            </div>
-            <div class="flow-inputs">
-              <span><b aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></b> 837P claims</span
-              ><span><b aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></b> 837I claims</span>
-            </div>
-            <div class="flow-connector" aria-hidden="true"></div>
-            <div class="flow-core">
-              <span class="core-symbol" aria-hidden="true">⇄</span>
-              <div>
-                <strong>Claims workflow</strong
-                ><span>Validate · transform · route</span>
-              </div>
-              <span class="core-pulse" aria-hidden="true"></span>
-            </div>
-            <div class="flow-connector" aria-hidden="true"></div>
-            <div class="flow-outputs">
-              <span>Routing output <b aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></b></span
-              ><span>Acknowledgments <b aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></b></span>
-            </div>
-            <p class="diagram-footnote">Conceptual workflow overview</p>
+          <div class="trace" aria-label="Illustrative claims workflow" role="group">
+            <div class="trace-title">Follow a claim <span>Example · 837P</span></div>
+            <details name="stage" open>
+              <summary><span>01</span>Validate the claim</summary>
+              <p>Check the incoming professional claim for required fields and a valid transaction structure.</p>
+            </details>
+            <details name="stage">
+              <summary><span>02</span>Find the payer rules</summary>
+              <p>Look up the payer and check whether it belongs to a group. The example below shows how that changes the selected rules.</p>
+            </details>
+            <details name="stage">
+              <summary><span>03</span>Transform and route</summary>
+              <p>Apply the selected rules, prepare the output for the receiving system and route the claim to its destination.</p>
+            </details>
+            <details name="stage">
+              <summary><span>04</span>Compare results</summary>
+              <p>For migration testing, compare the output and acknowledgments from both systems. Investigate any differences before rollout.</p>
+            </details>
           </div>
           <div
             class="case-details"
