@@ -1,4 +1,4 @@
-const CACHE_NAME = "bdp-portfolio-v10";
+const CACHE_NAME = "bdp-portfolio-v11";
 const ASSETS = [
   "index.html",
   "style.css",
@@ -6,6 +6,7 @@ const ASSETS = [
   "assets/rohith-portrait.jpg",
   "icon.svg",
   "manifest.json",
+  "resume.pdf",
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(

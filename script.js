@@ -194,7 +194,7 @@ contactForm.addEventListener("submit", async (event) => {
     submitButton.replaceChildren(document.createTextNode("Send message "));
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "↗";
+    arrow.textContent = "→";
     submitButton.append(arrow);
   }
 });
@@ -208,3 +208,23 @@ if ("serviceWorker" in navigator) {
     });
   });
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  const time = document.getElementById("local-time");
+  const clock = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Detroit", hour: "numeric", minute: "2-digit", timeZoneName: "short"
+  });
+  const tick = () => { time.textContent = clock.format(new Date()); };
+  tick();
+  window.setInterval(tick, 30000);
+
+  const payer = document.getElementById("payer");
+  const rules = document.getElementById("rules");
+  function showRules() {
+    rules.textContent = payer.value === "C"
+      ? "Payer C uses its own rules."
+      : `Payer ${payer.value} uses Group 1’s shared rules.`;
+  }
+  payer.addEventListener("change", showRules);
+  showRules();
+});

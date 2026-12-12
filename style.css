@@ -2324,3 +2324,45 @@ h3 {
 :root[data-theme="dark"] .hero-visual {
   border: 1px solid var(--line);
 }
+
+/* Portrait and local time */
+.hero {grid-template-columns:1.15fr 1fr; gap:5%; padding-block:clamp(48px,5vw,84px)}
+.hero .eyebrow {font:600 12px/1.5 ui-monospace,monospace; letter-spacing:.1em; color:var(--accent)}
+.hero h1 {font:700 clamp(68px,8.2vw,122px)/.93 Arial,sans-serif; letter-spacing:-.075em; margin:24px 0}
+.hero h1 span {font:italic 1.03em/.98 Georgia,"Times New Roman",serif; letter-spacing:-.066em}
+.hero-description {font-size:clamp(16px,1.35vw,19px);line-height:1.65;max-width:29em}
+.hero-description strong {color:var(--text);font-weight:600}
+.hero-socials {font-size:14px;margin-top:28px}
+.hero-actions .button,.hero-actions .text-link,.navigation a {font-size:14px}
+.hero-visual,:root[data-theme="dark"] .hero-visual {
+  background:radial-gradient(var(--line) 1px,transparent 1.3px) center/17px 17px;
+  color:var(--accent);border:0;padding:0;aspect-ratio:1;width:100%;max-width:505px;justify-self:end
+}
+.orbit {position:absolute;inset:0;width:100%;height:100%}
+.portrait-frame {position:absolute;inset:5% 15% 11%;aspect-ratio:auto;border-radius:50% 50% 4px 4px / 42% 42% 4px 4px;box-shadow:8px 8px 0 var(--accent)}
+.portrait-frame img {object-position:center 35%}
+.local {position:absolute;bottom:0;left:15%;right:14%;display:flex;justify-content:space-between;gap:4px;color:var(--muted);font:13px/1.6 ui-monospace,monospace;background:var(--bg)}
+.example {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:28px;background:var(--alt);color:var(--text);border-radius:8px;align-items:center}
+.example h4 {margin:0 0 6px;font-size:21px}
+.example p,.case-details p,.card-content p,.experience-description p,.section-heading>p {font-size:16px}
+.example p {color:var(--muted)}
+.lookup {display:grid;gap:6px;min-width:0}
+.lookup label {font-size:14px;font-weight:600}
+.lookup select {font:inherit;min-width:0;padding:10px;border:1px solid var(--muted);border-radius:5px;color:var(--text);background:var(--surface)}
+.lookup output {color:var(--accent);font-weight:600}
+@media(max-width:950px){
+  .hero-actions {gap:16px;flex-wrap:wrap}
+  .hero-actions .button,.hero-actions .text-link {font-size:13px;gap:8px}
+  .local {left:8%;right:6%;font-size:12px}
+  .example {grid-template-columns:1fr;padding:18px;gap:16px}
+}
+@media(max-width:650px){
+  .hero {grid-template-columns:minmax(0,1fr);gap:32px;padding-block:40px}
+  .hero h1 {font-size:clamp(62px,19vw,94px);margin:18px 0}
+  .hero .eyebrow {font-size:11px}
+  .hero-visual {max-width:380px}
+  .hero-socials {gap:20px}
+  .hero-actions .button {padding:13px}
+  .example {padding:14px}
+}
+svg[width="1em"] {vertical-align:-.14em}
