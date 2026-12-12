@@ -1,9 +1,9 @@
-const CACHE_NAME = "bdp-portfolio-v14";
+const CACHE_NAME = "bdp-portfolio-v15";
 const ASSETS = [
   "index.html",
   "style.css",
   "script.js",
-  "assets/rohith-portrait.jpg",
+  "assets/rohith-crew.webp",
   "icon.svg",
   "manifest.json",
   "resume.pdf",
