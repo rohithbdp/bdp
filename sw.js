@@ -1,4 +1,4 @@
-const CACHE_NAME = "bdp-portfolio-v13";
+const CACHE_NAME = "bdp-portfolio-v14";
 const ASSETS = [
   "index.html",
   "style.css",
